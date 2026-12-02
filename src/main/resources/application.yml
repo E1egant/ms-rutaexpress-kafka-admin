@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: ms-rutaexpress-kafka-admin
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    admin:
+      client-id: ms-rutaexpress-kafka-admin
+      properties:
+        request.timeout.ms: 10000
+        default.api.timeout.ms: 15000
+
+server:
+  port: 8086
+
+---
+spring:
+  config:
+    activate:
+      on-profile: secure
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+          audiences: ${AZURE_API_AUDIENCE}
